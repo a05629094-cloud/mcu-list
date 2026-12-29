@@ -280,8 +280,17 @@
     border-radius:18px; font-size:clamp(25px,5vw,39px); border:1px solid rgba(255,255,255,.25);
     background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035));
     -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
-    box-shadow:inset 0 0 20px rgba(255,255,255,.06),0 0 22px var(--glow);
+    box-shadow:inset 0 0 20px rgba(255,255,255,.06),0 0 22px var(--glow); overflow:visible;
   }
+  .hero-figure .hero-glyph svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 5px 8px rgba(0,0,0,.55)); }
+  .hero-figure.iron { animation: hero-flight 4.2s ease-in-out infinite; }
+  .hero-figure.spider { animation: hero-swing 4.8s ease-in-out infinite; }
+  .hero-figure.cap .hero-glyph { transform:rotate(-12deg); }
+  .hero-figure.thor .hero-glyph { transform:rotate(8deg); }
+  .hero-figure.strange .hero-glyph { animation: portal-hero 5s linear infinite; }
+  @keyframes hero-flight { 0%,100%{translate:0 0;rotate:-8deg} 50%{translate:12px -17px;rotate:8deg} }
+  @keyframes hero-swing { 0%,100%{translate:0 0;rotate:8deg} 50%{translate:-10px -13px;rotate:-12deg} }
+  @keyframes portal-hero { to{transform:rotate(360deg)} }
   .hero-figure.iron { left:7%; top:25%; --glow:rgba(255,75,55,.55); animation-delay:-1s; }
   .hero-figure.spider { left:27%; top:48%; --glow:rgba(255,45,65,.45); animation-delay:-3s; }
   .hero-figure.thor { right:27%; top:17%; --glow:rgba(70,145,255,.55); animation-delay:-2s; }
@@ -332,11 +341,11 @@
       <span class="hero-stage-label">AVENGERS // ASSEMBLE</span>
       <span class="hero-energy"></span><span class="hero-energy blue"></span>
       <span class="beam one"></span><span class="beam two"></span>
-      <div class="hero-figure iron"><span class="hero-glyph">🦾</span><span>IRON MAN</span></div>
-      <div class="hero-figure spider"><span class="hero-glyph">🕷️</span><span>SPIDER-MAN</span></div>
-      <div class="hero-figure cap"><span class="hero-glyph">🛡️</span><span>CAPTAIN</span></div>
-      <div class="hero-figure thor"><span class="hero-glyph">⚡</span><span>THOR</span></div>
-      <div class="hero-figure strange"><span class="hero-glyph">🌀</span><span>STRANGE</span></div>
+      <div class="hero-figure iron"><span class="hero-glyph"><svg viewBox="0 0 90 100" aria-hidden="true"><path d="M45 8 62 18 68 39 60 55 45 62 30 55 22 39 28 18Z" fill="#c92d36" stroke="#f5c76a" stroke-width="3"/><path d="M30 24 45 17 60 24 57 39 45 45 33 39Z" fill="#e8b64e"/><path d="M35 30 45 34 55 30" fill="none" stroke="#9feaff" stroke-width="5"/><path d="M28 53 12 68 8 90 27 83 40 66M62 53 78 68 82 90 63 83 50 66" fill="#b92733" stroke="#f5c76a" stroke-width="3"/><path d="M38 60 45 55 52 60 58 88 45 96 32 88Z" fill="#d83b3d" stroke="#f5c76a" stroke-width="3"/><circle cx="45" cy="72" r="7" fill="#9ff4ff" stroke="#fff" stroke-width="2"/></svg></span><span>IRON MAN</span></div>
+      <div class="hero-figure spider"><span class="hero-glyph"><svg viewBox="0 0 90 100" aria-hidden="true"><path d="M45 9C63 9 72 22 69 42L62 58 45 66 28 58 21 42C18 22 27 9 45 9Z" fill="#c9273b" stroke="#e7eaff" stroke-width="2.5"/><path d="M28 31 42 35 34 46 24 43M62 31 48 35 56 46 66 43" fill="#eaf6ff" stroke="#172b54" stroke-width="2"/><path d="M45 65 17 78 10 95 34 89 45 78 56 89 80 95 73 78Z" fill="#174c91" stroke="#d5e7ff" stroke-width="3"/><path d="M45 65 45 91M26 75 38 82M64 75 52 82" stroke="#e8f3ff" stroke-width="2" fill="none"/></svg></span><span>SPIDER-MAN</span></div>
+      <div class="hero-figure cap"><span class="hero-glyph"><svg viewBox="0 0 90 100" aria-hidden="true"><path d="M45 9 61 19 67 43 58 62 45 69 32 62 23 43 29 19Z" fill="#174b91" stroke="#dceaff" stroke-width="3"/><path d="M34 33 45 27 56 33 53 47 45 53 37 47Z" fill="#d9e6f5"/><path d="M35 36 42 39 35 43M55 36 48 39 55 43" stroke="#183b70" stroke-width="3" fill="none"/><path d="M28 62 12 75 17 96 45 88 73 96 78 75 62 62Z" fill="#b72c3c" stroke="#e9c66d" stroke-width="3"/><circle cx="69" cy="55" r="19" fill="#174b91" stroke="#d9e7ff" stroke-width="4"/><circle cx="69" cy="55" r="11" fill="none" stroke="#e7b94e" stroke-width="3"/><path d="M69 44 72 52 80 55 72 58 69 66 66 58 58 55 66 52Z" fill="#fff"/></svg></span><span>CAPTAIN</span></div>
+      <div class="hero-figure thor"><span class="hero-glyph"><svg viewBox="0 0 90 100" aria-hidden="true"><path d="M45 7 60 20 66 42 57 58 45 65 33 58 24 42 30 20Z" fill="#c6d3e4" stroke="#fff" stroke-width="2.5"/><path d="M30 28 45 21 60 28 57 39 45 44 33 39Z" fill="#d7a64c"/><path d="M35 33 41 36 35 39M55 33 49 36 55 39" stroke="#6b9ed8" stroke-width="3"/><path d="M30 59 10 74 20 94 45 83 70 94 80 74 60 59Z" fill="#315a9a" stroke="#dceaff" stroke-width="3"/><path d="M72 20 78 8 75 30 85 35 70 42 73 31 65 28Z" fill="#9feaff"/><path d="M15 22 9 10 17 15 22 4 21 20 29 25 17 28Z" fill="#8bdcff"/></svg></span><span>THOR</span></div>
+      <div class="hero-figure strange"><span class="hero-glyph"><svg viewBox="0 0 90 100" aria-hidden="true"><circle cx="45" cy="47" r="38" fill="none" stroke="#ff9b48" stroke-width="5" stroke-dasharray="12 5"/><path d="M45 16 58 25 62 43 54 57 45 63 36 57 28 43 32 25Z" fill="#172d53" stroke="#d8e8ff" stroke-width="2.5"/><path d="M30 58 12 75 17 96 45 86 73 96 78 75 60 58Z" fill="#b93d31" stroke="#e5a05b" stroke-width="3"/><path d="M33 29 45 22 57 29 54 40 45 45 36 40Z" fill="#d5b16a"/><path d="M36 34 42 36 36 39M54 34 48 36 54 39" stroke="#fff" stroke-width="2.5"/><path d="M45 5 48 16 58 19 48 22 45 33 42 22 32 19 42 16Z" fill="#ffb45f"/></svg></span><span>STRANGE</span></div>
     </div>
 
     <h2>الترتيب الزمني الكامل</h2>
